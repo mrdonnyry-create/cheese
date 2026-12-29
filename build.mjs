@@ -97,6 +97,12 @@ function addAsset(urlPath, filePath, { optional = false } = {}) {
 
 addAsset("/index.html", "index.html");
 addAsset("/app.js", "dist/app.js");
+// The client bundle is ESM (it exports formatLog); loading it with a classic
+// script tag throws "Unexpected token 'export'" and leaves the boot screen up.
+if (/\bexport\s*\{/.test(assets["/app.js"].body) && !assets["/index.html"].body.includes('type="module"')) {
+  console.error('index.html must load /app.js with type="module"');
+  process.exit(1);
+}
 addAsset("/style.css", "src/client/style.css", { optional: true });
 addAsset("/manifest.webmanifest", "public/manifest.webmanifest", { optional: true });
 addAsset("/sw.js", "public/sw.js", { optional: true });
