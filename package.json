@@ -1,0 +1,1 @@
+{"description":"列國棋局 Kingdoms Gambit — web (single-player + multiplayer)","name":"lieguo-web","private":true,"scripts":{"build":"bun build.mjs","deploy":"bunx wrangler deploy","dev":"bunx wrangler dev","test":"bun run test/sim.ts"},"type":"module","version":"0.1.0"}
