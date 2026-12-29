@@ -77,6 +77,16 @@ function addAsset(urlPath, filePath, { optional = false } = {}) {
   }
   const ext = extname(filePath).toLowerCase();
   const buf = readFileSync(abs);
+  if (TEXT_EXTS.has(ext)) {
+    const text = buf.toString("utf8");
+    // Guard against the double-encoded UTF-8 seen in the old chunk-uploaded
+    // deployment (列國棋局 -> åˆ—åœ‹æ£‹å±€). Fail the build instead of
+    // shipping mojibake assets again.
+    if (text.includes("åˆ—åœ‹æ£‹å±€")) {
+      console.error(`double-encoded UTF-8 detected in ${filePath}`);
+      process.exit(1);
+    }
+  }
   totalBytes += buf.length;
   assets[urlPath] = {
     contentType: CONTENT_TYPES[ext] ?? "application/octet-stream",

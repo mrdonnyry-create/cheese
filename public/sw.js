@@ -1,7 +1,7 @@
 /* 列國棋局 Kingdoms Gambit service worker: precache shell+assets, /api network-only, offline single player. */
-const CACHE = "lieguo-v2";
+const CACHE = "lieguo-v3";
 const ASSETS = [
-  "/", "/index.html", "/app.js", "/style.css", "/manifest.webmanifest",
+  "/", "/index.html", "/app.js?v=3", "/style.css?v=3", "/manifest.webmanifest",
   "/hero.webp",
   "/king.webp", "/queen.webp", "/rook.webp", "/bishop.webp", "/knight.webp", "/pawn.webp",
   "/king-thumb.webp", "/queen-thumb.webp", "/rook-thumb.webp",
